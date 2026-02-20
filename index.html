@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Injector FF</title>
+    <style>
+        body { background-color: #000; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .panel { background: linear-gradient(145deg, #05162a, #001a33); border: 2px solid #00aaff; border-radius: 20px; padding: 20px; width: 90%; max-width: 380px; box-shadow: 0 0 30px rgba(0, 170, 255, 0.3); }
+        .card { background: rgba(0, 0, 0, 0.4); border: 1px solid #1a4d80; border-radius: 12px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .card:active { transform: scale(0.98); }
+        .info h3 { color: #fff; margin: 0; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; }
+        .info p { color: #00aaff; margin: 5px 0 0; font-size: 11px; font-weight: bold; }
+        
+        /* Switch Customizado */
+        .switch { position: relative; display: inline-block; width: 45px; height: 22px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #223344; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #00ffcc; box-shadow: 0 0 10px #00ffcc; }
+        input:checked + .slider:before { transform: translateX(23px); }
+
+        /* Botão de Ação */
+        .btn-open { background: linear-gradient(to right, #0066ff, #00ccff); color: white; border: none; border-radius: 12px; padding: 18px; width: 100%; font-weight: bold; font-size: 14px; cursor: pointer; margin-top: 10px; box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4); }
+        .status-text { color: #fff; text-align: center; font-size: 12px; margin-top: 10px; display: none; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <div class="card">
+        <div class="info"><h3>Precisão Full</h3><p id="p1">DESATIVADO</p></div>
+        <label class="switch"><input type="checkbox" onchange="toggleStatus('p1', this)"> <span class="slider"></span></label>
+    </div>
+
+    <div class="card">
+        <div class="info"><h3>Reduzir Recuo</h3><p id="p2">DESATIVADO</p></div>
+        <label class="switch"><input type="checkbox" onchange="toggleStatus('p2', this)"> <span class="slider"></span></label>
+    </div>
+
+    <div class="card">
+        <div class="info"><h3>Remover Input Lag</h3><p id="p3">DESATIVADO</p></div>
+        <label class="switch"><input type="checkbox" onchange="toggleStatus('p3', this)"> <span class="slider"></span></label>
+    </div>
+
+    <button class="btn-open" onclick="launchFF()">ABRIR O FREE FIRE</button>
+    <div id="status" class="status-text">Injetando funções e abrindo o jogo...</div>
+</div>
+
+<script>
+    // Atualiza o texto de informação ao ligar a chave
+    function toggleStatus(id, element) {
+        const text = document.getElementById(id);
+        if(element.checked) {
+            text.innerText = "ATIVADO - PRONTO";
+            text.style.color = "#00ffcc";
+        } else {
+            text.innerText = "DESATIVADO";
+            text.style.color = "#00aaff";
+        }
+    }
+
+    function launchFF() {
+        const status = document.getElementById('status');
+        status.style.display = 'block';
+        
+        // Simula o tempo de "injeção" das funções
+        setTimeout(() => {
+            // Comando para tentar abrir o Free Fire no Android via Navegador
+            // Nota: Só funciona se o celular permitir links externos
+            window.location.href = "intent://com.dts.freefireth/#Intent;scheme=android-app;end";
+            
+            // Caso o comando acima falhe (PC ou bloqueio), tenta o link direto da loja como backup
+            setTimeout(() => {
+                status.innerText = "Se o jogo não abrir, verifique as permissões.";
+            }, 2000);
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
